@@ -46,6 +46,10 @@ class SmartAssistant:
             ("open stack overflow questions", "open_stackoverflow"),
             ("open stack overflow answers", "open_stackoverflow"),
             ("open stack overflow discussions", "open_stackoverflow"),
+            ("organize downloads", "organize_files"),
+            ("clean downloads folder", "organize_files"),
+            ("start coding mode", "coding_mode"),
+            ("coding assistant start karo", "coding_mode"),
             ("exit", "exit"),
         ]
         texts, intents = zip(*training_data)
@@ -129,6 +133,8 @@ class SmartAssistant:
             "open_vscode": self.open_vscode,
             "open_github": self.open_github,
             "open_stackoverflow": self.open_stackoverflow,
+            "organize_files": self.organize_downloads,
+            "coding_mode": self.coding_assistant,
         }
         if intent == "exit":
             print("Exiting Smart Assistant. Goodbye!")
@@ -180,8 +186,6 @@ class SmartAssistant:
             if not os.path.exists(destination):
                 os.rename(source, destination)
                 print(f"Moved {filename} to {category}")
-
-
 if __name__ == "__main__":
     SmartAssistant().run()
             
