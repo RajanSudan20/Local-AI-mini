@@ -186,6 +186,39 @@ class SmartAssistant:
             if not os.path.exists(destination):
                 os.rename(source, destination)
                 print(f"Moved {filename} to {category}")
+    def process_command(self, query: str) -> bool:
+        probabilities = self.model.predict_proba([query])[0]
+        if max(probabilities) < 0.35:
+            print("Sorry, I didn't understand that command,Is this is a new command? If yes, please add it to the training data.")
+            user_intend = input("Please enter the intent for this command: ").strip().lower()
+            if user_intend:
+                self.model.fit([query], [user_intend])
+                print(f"Added new command '{query}' with intent '{user_intend}' to the model.")
+            return True
+
+        intent = self.model.predict([query])[0]
+        actions = {
+            "system_status": self.check_system_health,
+            "open_browser": self.open_browser,
+            "open_youtube": self.open_youtube,
+            "open_gmail": self.open_gmail,
+            "open_claude": self.open_claude,
+            "open_whatsapp": self.open_whatsapp,
+            "open_vscode": self.open_vscode,
+            "open_github": self.open_github,
+            "open_stackoverflow": self.open_stackoverflow,
+            "organize_files": self.organize_downloads,
+            "coding_mode": self.coding_assistant,
+        }
+        if intent == "exit":
+            print("Exiting Smart Assistant. Goodbye!")
+            return False
+        action = actions.get(intent)
+        if action:
+            action()
+        else:
+            print("Sorry, I didn't understand that command.")
+        return True
 if __name__ == "__main__":
     SmartAssistant().run()
             
