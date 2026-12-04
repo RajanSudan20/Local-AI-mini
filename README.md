@@ -82,3 +82,4 @@ Implement rolling baseline anomaly detection to replace static resource threshol
 Add voice recognition and text-to-speech responses for hands-free interaction.
 
 Expand autonomous cleanup rules with user-configurable safety filters.
+Demo-https://app.eraser.io/workspace/icfzxkMdh3ZTgTtvykcz?origin=share&diagram=Yu32JWgzPP34DJf-ARJTJ
