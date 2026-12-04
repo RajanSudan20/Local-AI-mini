@@ -26,7 +26,7 @@ class Brain:
                             payload = {"path": downloads_folder, "count:": len(files)}
                             self.executor.execute("Cleanup_folder", payload)
 
-                    time.sleep(30)
+                     time.sleep(30)
     def start_monitoring(self):
          t = threading.Thread(target=self.observe_system)
          t.start()

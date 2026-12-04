@@ -5,13 +5,30 @@ import psutil
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import make_pipeline
-
+from brain import Brain
 
 class SmartAssistant:
     def __init__(self):
         print("Initializing AI model...")
         self._init_model()
+        self.brain = Brain()
+        self.brain.start_monitoring()
+        print("System monitoring started in the background.")
+import datetime
+def log_activity(event_type, details):
+    with open("activity_log.txt", "a") as f:
+        f.write(f"[{datetime.datetime.now()}] {event_type}: {details}\n")
+        with open("activity_log.txt", "r") as f:
+            print(f.read())
+def show_startup_summary():
+    if not os.path.exists("activity_log.txt"):
+        print("No activity history found.")
+        return
+    print("Smart Assistant is starting up...")
+    print("System monitoring is active in the background.")
+    print("You can enter commands to interact with the assistant.")
 
+class SmartAssistant:
     def _init_model(self):
         training_data = [
             ("check system health", "system_status"),
@@ -50,11 +67,25 @@ class SmartAssistant:
             ("clean downloads folder", "organize_files"),
             ("start coding mode", "coding_mode"),
             ("coding assistant start karo", "coding_mode"),
+            ("show history", "show_history"),
+            ("show activity log", "show_history"),
+            ("show activity history", "show_history"),
             ("exit", "exit"),
         ]
         texts, intents = zip(*training_data)
         self.model = make_pipeline(TfidfVectorizer(), MultinomialNB())
         self.model.fit(texts, intents)
+    def show_history(self):
+        try:
+            with open("activity_log.txt", "r") as f:
+                history = f.read()
+                if history:
+                    print("Activity History:")
+                    print(history)
+                else:
+                    print("No activity history found.")
+        except FileNotFoundError:
+            print("No activity history found.")
 
     def check_system_health(self):
         cpu_usage = psutil.cpu_percent(interval=0.5)
@@ -135,6 +166,7 @@ class SmartAssistant:
             "open_stackoverflow": self.open_stackoverflow,
             "organize_files": self.organize_downloads,
             "coding_mode": self.coding_assistant,
+            "show_history": self.show_history,
         }
         if intent == "exit":
             print("Exiting Smart Assistant. Goodbye!")
@@ -221,6 +253,7 @@ class SmartAssistant:
         return True
 if __name__ == "__main__":
     SmartAssistant().run()
+
             
             
     

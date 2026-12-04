@@ -1,6 +1,12 @@
 import os
 import shutil
 import psutil
+import datetime
+def log_activity(event_type, details):
+    with open("activity_log.txt", "a") as f:
+        f.write(f"[{datetime.datetime.now()}] {event_type}: {details}\n")
+        with open("activity_log.txt", "r") as f:
+            print(f.read())
 
 class ActionExecutor:
     def __init__(self):
@@ -11,6 +17,11 @@ def register_action(self,event_type,func):
 
 def execute(self, event_type,payload):
     if event_type in self.registry:
+        try:
+            result = self.registry[event_type](payload)
+            log_activity(event_type, f"Executed with payload: {payload}, Result: {result}")
+        except Exception as e:
+            print(f"[ActionExecutor]: Error occurred while executing action for event type {event_type}: {e}")
         return self.registry[event_type](payload)
     else:
         print(f"[ActionExecutor]: No action registered for event type: {event_type}")
