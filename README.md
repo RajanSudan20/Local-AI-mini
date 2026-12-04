@@ -1,5 +1,8 @@
-Key Features
- https://app.eraser.io/workspace/icfzxkMdh3ZTgTtvykcz?origin=share&diagram=Yu32JWgzPP34DJf-ARJTJ
+ Autonomous AI Assistant & System Optimizer
+
+An intelligent, self-monitoring Python-based AI assistant designed with a modular 3-file architecture. It combines machine learning intent classification for interactive user commands with a background autonomous agent that monitors system health, optimizes resources, and maintains a persistent activity log.
+
+ Key Features
 
  Machine Learning Intent Engine: Uses TF-IDF vectorization and a Multinomial Naive Bayes classifier to understand natural language commands and dynamically learn new intents at runtime.
 
@@ -9,7 +12,7 @@ Key Features
 
  Persistent Activity Logging: Automatically records all background optimizations, cleanups, and system events with timestamps in history.log, complete with a startup summary briefing.
 
-Architecture
+ Architecture
 
 The project is structured into three core modules:
 
@@ -78,5 +81,4 @@ Implement rolling baseline anomaly detection to replace static resource threshol
 
 Add voice recognition and text-to-speech responses for hands-free interaction.
 
-Expand autonomous cleanup rules with user-configurable safety filters.# Local-AI-mini
-
+Expand autonomous cleanup rules with user-configurable safety filters.
