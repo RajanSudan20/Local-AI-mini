@@ -9,7 +9,7 @@ def log_activity(event_type, details):
             print(f.read())
 
 class ActionExecutor:
-    def __init__(self):
+    def __init__(self):    
         self.registry={}
 
 def register_action(self,event_type,func):
